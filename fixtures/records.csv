@@ -1,0 +1,5 @@
+id,score,lower,upper,category,active,day
+A,0,0,10,alpha,true,2026-01-01
+A,15,10,5,forbidden,false,2026-02-30
+C,,1,2,beta,true,2026-01-03
+,8,2,2,alpha,yes,2026-01-04

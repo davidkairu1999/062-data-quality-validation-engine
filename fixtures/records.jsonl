@@ -1,0 +1,4 @@
+{"active": true, "category": "alpha", "day": "2026-01-01", "id": "A", "lower": 0, "score": 0, "upper": 10}
+{"active": false, "category": "forbidden", "day": "2026-02-30", "id": "A", "lower": 10, "score": 15, "upper": 5}
+{"active": true, "category": "beta", "day": "2026-01-03", "id": "C", "lower": 1, "score": null, "upper": 2}
+{"active": "yes", "category": "alpha", "day": "2026-01-04", "lower": 2, "score": 8, "upper": 2}

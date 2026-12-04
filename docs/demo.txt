@@ -1,0 +1,424 @@
+Project 062 actual validation demo (Darwin, Python 3.12.2)
+Synthetic values are withheld from violation samples; only row, field and reason appear.
+
+$ quality validate --format jsonl --report json (exit 1)
+{
+  "format": "jsonl",
+  "input_sha256": "b922fecdecfd1a1a4a00c2047b35a54e15450d42ce7d8e70367261e849c7b596",
+  "rows": 4,
+  "rules": [
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "id_required",
+      "kind": "required",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "id",
+          "reason": "missing",
+          "row": 4
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 2,
+      "id": "id_unique",
+      "kind": "unique",
+      "max_failures": 0,
+      "passed": 2,
+      "samples": [
+        {
+          "field": "id",
+          "reason": "duplicate",
+          "row": 2
+        },
+        {
+          "field": "id",
+          "reason": "missing",
+          "row": 4
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "score_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "score",
+          "reason": "null",
+          "row": 3
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 2,
+      "id": "score_range",
+      "kind": "range",
+      "max_failures": 0,
+      "passed": 2,
+      "samples": [
+        {
+          "field": "score",
+          "reason": "out_of_range",
+          "row": 2
+        },
+        {
+          "field": "score",
+          "reason": "null",
+          "row": 3
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "category_allowed",
+      "kind": "enum",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "category",
+          "reason": "not_enumerated",
+          "row": 2
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "bounds_ordered",
+      "kind": "compare",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "lower",
+          "reason": "comparison_failed",
+          "row": 2
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "active_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "active",
+          "reason": "invalid_type",
+          "row": 4
+        }
+      ],
+      "severity": "error"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "day_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "day",
+          "reason": "invalid_type",
+          "row": 2
+        }
+      ],
+      "severity": "error"
+    }
+  ],
+  "rules_sha256": "6edc4dbabf7e7db7610bfb23155ddf654f5dd8df738115d3421cf8a6c9ad52c2",
+  "status": "FAIL",
+  "version": 1
+}
+
+$ quality validate --format csv --report text (exit 1)
+Status: FAIL | Rows: 4 | Format: csv
+Input SHA-256: 214b2e1bda4f34fe1d77631b8ab7d09c82dbe6f92142e409ed683d0a18c8f2d2
+Rules SHA-256: 6edc4dbabf7e7db7610bfb23155ddf654f5dd8df738115d3421cf8a6c9ad52c2
+id_required [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=4 field=id reason=empty
+id_unique [error] passed=2 failed=2 allowed=0 exceeded=true
+  row=2 field=id reason=duplicate
+  row=4 field=id reason=empty
+score_type [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=3 field=score reason=empty
+score_range [error] passed=2 failed=2 allowed=0 exceeded=true
+  row=2 field=score reason=out_of_range
+  row=3 field=score reason=empty
+category_allowed [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=2 field=category reason=not_enumerated
+bounds_ordered [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=2 field=lower reason=comparison_failed
+active_type [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=4 field=active reason=invalid_type
+day_type [error] passed=3 failed=1 allowed=0 exceeded=true
+  row=2 field=day reason=invalid_type
+
+$ quality validate <one-valid-synthetic-row> (exit 0)
+{
+  "format": "jsonl",
+  "input_sha256": "07f3b23680342dcfe1c64b4d62e38424e49c24a4121e30f3b53ac32d3a6bf8aa",
+  "rows": 1,
+  "rules": [
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "id_required",
+      "kind": "required",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "id_unique",
+      "kind": "unique",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "score_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "score_range",
+      "kind": "range",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "category_allowed",
+      "kind": "enum",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "bounds_ordered",
+      "kind": "compare",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "active_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    },
+    {
+      "exceeded": false,
+      "failed": 0,
+      "id": "day_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 1,
+      "samples": [],
+      "severity": "error"
+    }
+  ],
+  "rules_sha256": "6edc4dbabf7e7db7610bfb23155ddf654f5dd8df738115d3421cf8a6c9ad52c2",
+  "status": "PASS",
+  "version": 1
+}
+
+$ quality validate <warning-severity-rules> (exit 0)
+{
+  "format": "jsonl",
+  "input_sha256": "b922fecdecfd1a1a4a00c2047b35a54e15450d42ce7d8e70367261e849c7b596",
+  "rows": 4,
+  "rules": [
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "id_required",
+      "kind": "required",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "id",
+          "reason": "missing",
+          "row": 4
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 2,
+      "id": "id_unique",
+      "kind": "unique",
+      "max_failures": 0,
+      "passed": 2,
+      "samples": [
+        {
+          "field": "id",
+          "reason": "duplicate",
+          "row": 2
+        },
+        {
+          "field": "id",
+          "reason": "missing",
+          "row": 4
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "score_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "score",
+          "reason": "null",
+          "row": 3
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 2,
+      "id": "score_range",
+      "kind": "range",
+      "max_failures": 0,
+      "passed": 2,
+      "samples": [
+        {
+          "field": "score",
+          "reason": "out_of_range",
+          "row": 2
+        },
+        {
+          "field": "score",
+          "reason": "null",
+          "row": 3
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "category_allowed",
+      "kind": "enum",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "category",
+          "reason": "not_enumerated",
+          "row": 2
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "bounds_ordered",
+      "kind": "compare",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "lower",
+          "reason": "comparison_failed",
+          "row": 2
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "active_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "active",
+          "reason": "invalid_type",
+          "row": 4
+        }
+      ],
+      "severity": "warning"
+    },
+    {
+      "exceeded": true,
+      "failed": 1,
+      "id": "day_type",
+      "kind": "type",
+      "max_failures": 0,
+      "passed": 3,
+      "samples": [
+        {
+          "field": "day",
+          "reason": "invalid_type",
+          "row": 2
+        }
+      ],
+      "severity": "warning"
+    }
+  ],
+  "rules_sha256": "796c4dfc39009d5534403772ab24cc8604a28ec435ca648f1ed84c60596db46f",
+  "status": "WARN",
+  "version": 1
+}
+
+$ quality validate <invalid-config-and-missing-input> (exit 2)
+{"error": "unknown rule option"}
+
+VERIFIED: all six rule kinds; CSV and JSONL; PASS/WARN/FAIL; CLI exits 0/1/2.
+VERIFIED: config rejected before data access; bounded redacted samples; source hashes/mtimes unchanged.
+VERIFIED: owned temporary fixtures removed; no persistent state or services.

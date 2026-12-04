@@ -1,0 +1,2 @@
+# CSV fixtures retain standard CRLF bytes and their verified fingerprints.
+*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

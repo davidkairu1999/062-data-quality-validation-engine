@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "fields": {
+    "id": "string",
+    "score": "integer",
+    "lower": "integer",
+    "upper": "integer",
+    "category": "string",
+    "active": "boolean",
+    "day": "date"
+  },
+  "sample_limit": 2,
+  "rules": [
+    {
+      "id": "id_required",
+      "kind": "required",
+      "field": "id",
+      "severity": "error",
+      "max_failures": 0
+    },
+    {
+      "id": "id_unique",
+      "kind": "unique",
+      "field": "id",
+      "severity": "error",
+      "max_failures": 0
+    },
+    {
+      "id": "score_type",
+      "kind": "type",
+      "field": "score",
+      "severity": "error",
+      "max_failures": 0
+    },
+    {
+      "id": "score_range",
+      "kind": "range",
+      "field": "score",
+      "severity": "error",
+      "max_failures": 0,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "category_allowed",
+      "kind": "enum",
+      "field": "category",
+      "severity": "error",
+      "max_failures": 0,
+      "values": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "id": "bounds_ordered",
+      "kind": "compare",
+      "field": "lower",
+      "severity": "error",
+      "max_failures": 0,
+      "other_field": "upper",
+      "operator": "le"
+    },
+    {
+      "id": "active_type",
+      "kind": "type",
+      "field": "active",
+      "severity": "error",
+      "max_failures": 0
+    },
+    {
+      "id": "day_type",
+      "kind": "type",
+      "field": "day",
+      "severity": "error",
+      "max_failures": 0
+    }
+  ]
+}

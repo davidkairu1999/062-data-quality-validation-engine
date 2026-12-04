@@ -1,0 +1,37 @@
+{
+  "title": "Data Quality Validation Engine",
+  "description": "A standalone declarative validator for bounded synthetic CSV/JSONL with six rule types, exact counts, configurable severity/thresholds and value-redacted text/JSON reports. Personal learning remains pending.",
+  "technologies": [
+    "Python 3.12",
+    "CSV",
+    "JSONL",
+    "JSON rule schemas",
+    "Decimal",
+    "SHA-256",
+    "pytest",
+    "GitHub Actions"
+  ],
+  "architecture": "Complete versioned configuration validation precedes a bounded source snapshot and strict parser. A fixed rule interpreter applies typed checks independently to every row, tracks exact counts and bounded samples, and emits deterministic JSON/text reports with source fingerprints and CLI status.",
+  "challenges": [
+    "Distinguishing missing fields, nulls, empty strings and valid zero across native JSONL and canonical CSV types.",
+    "Validating every configuration option before input processing while excluding arbitrary expressions.",
+    "Keeping uniqueness accounting and violation evidence bounded without exposing raw values."
+  ],
+  "decisions": [
+    "Use six fixed rule kinds, explicit logical types and exact Decimal arithmetic instead of dynamic expressions or binary floating-point.",
+    "Evaluate every row for every rule and separate exact failure counts from bounded redacted samples.",
+    "Define absolute threshold equality as allowed; error excess produces FAIL, warning-only excess WARN."
+  ],
+  "limitations": [
+    "Bounded in-memory batch validation only; no distributed streaming or production scale claim.",
+    "Thresholds are absolute counts; empty datasets are vacuous PASS and still report zero rows.",
+    "No cross-dataset referential integrity or executable plugins; hostile local filesystem races are outside scope."
+  ],
+  "challenge": "Add bounded referential-integrity validation across two explicitly selected datasets. Reserved; unimplemented.",
+  "resume_draft": "Built a declarative Python data-quality engine with six fixed rule types, strict CSV/JSONL semantics, exact numeric comparisons, configurable thresholds, value-redacted bounded reports and automated input-preservation/CLI verification.",
+  "learningOutcomes": [
+    "Pending personal review: schema-first validation, missing-data semantics and exact typed comparisons.",
+    "Pending personal walkthrough: trace thresholds, uniqueness state and redacted bounded reports.",
+    "Pending independent practice: bounded referential-integrity validation across two selected datasets."
+  ]
+}
